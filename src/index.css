@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================================
+   GLOBAL RESET
+   ================================ */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden; /* 🚫 Stop horizontal scrolling */
+}
+
+/* Ensure consistent box sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ================================
+   MEDIA SAFETY (Prevent overflow)
+   ================================ */
+img,
+video,
+iframe,
+canvas,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ================================
+   PAGE PADDING HELPERS
+   ================================ */
+/* Turn off any app-level top padding when .no-page-pad is on <body> */
+.no-page-pad .page-pad,
+.no-page-pad .content,
+.no-page-pad .route-shell {
+  padding-top: 0 !important;
+}
+
+/* Hide any hairline under the fixed header on pages using the helper */
+.no-page-pad .nb-header {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ================================
+   TEXT & OVERFLOW SAFETY
+   ================================ */
+* {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ================================
+   SMOOTH SCROLL (optional)
+   ================================ */
+html {
+  scroll-behavior: smooth;
+}
+
+
+.home-hero {
+  background: linear-gradient(180deg, #1b2141 0%, #1a1f3c 100%);
+  padding: 90px 20px;
+}
+
+.home-hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 60px;
+}
+
+/* LEFT TEXT */
+.hero-text h1 {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 28px;
+}
+
+.hero-text p {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #e6e8f0;
+  margin-bottom: 18px;
+  max-width: 520px;
+}
+
+/* BUTTON */
+.hero-btn {
+  margin-top: 26px;
+  background: #f4b400;
+  color: #1b2141;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(244, 180, 0, 0.35);
+}
+
+/* RIGHT IMAGE */
+.hero-btn {
+  background-color: #5DADE2;   /* light blue */
+  color: #ffffff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.hero-btn:hover {
+  background-color: #4aa3d8;
+}
+
+.hero-image-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image-circle {
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  border: 6px solid #f4b400;
+  overflow: hidden;
+}
+
+.hero-image-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-image-circle {
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  border: 6px solid #5DADE2;   /* light blue instead of yellow */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .home-hero-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-text p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-image-circle {
+    width: 300px;
+    height: 300px;
+    margin-top: 40px;
+  }
+}
